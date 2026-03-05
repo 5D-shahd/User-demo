@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: project_postgres
+    environment:
+      POSTGRES_DB: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/dat      #This path is defined by the official PostgreSQL image
+
+volumes:
+  pgdata:
