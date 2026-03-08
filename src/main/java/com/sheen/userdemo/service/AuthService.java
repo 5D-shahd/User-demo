@@ -45,6 +45,9 @@ public class AuthService {
             throw new InvalidCredentialsException();
         }
 
+        //delete all previous refresh tokens
+        refreshTokenService.deleteAllByUser(user);
+
         String accessToken = jwtService.generateAccessToken(email);
         String refreshToken = jwtService.generateRefreshToken(email);
 
@@ -72,7 +75,7 @@ public class AuthService {
         refreshTokenService.create(user, newRefreshToken);
 
         // delete old ref token
-
+        refreshTokenService.delete(stored);
 
         return new AuthResponse(newAccessToken, newRefreshToken);
     }

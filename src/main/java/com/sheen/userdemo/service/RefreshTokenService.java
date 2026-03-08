@@ -15,7 +15,7 @@ import java.time.Instant;
 public class RefreshTokenService {
     private final RefreshTokenRepository refreshTokenRepository;
 
-    @Value("${jwt.refresh.epiration}")
+    @Value("${jwt.refresh.expiration}")
     private long refreshExpiration;
 
     public String create(User user, String tokenValue) {
@@ -38,6 +38,10 @@ public class RefreshTokenService {
 
     public void delete(RefreshToken token) {
         refreshTokenRepository.delete(token);
+    }
+
+    public void deleteAllByUser(User user) {
+        refreshTokenRepository.deleteAllByUser(user);
     }
 
 }

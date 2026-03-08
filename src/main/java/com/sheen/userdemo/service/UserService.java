@@ -24,9 +24,6 @@ public class UserService {
         }
         User user = User.create(email, password);
 
-        user.setPassword(password);
-        user.setEmail(email);
-
         userRepository.save(user);
         return user;
     }
