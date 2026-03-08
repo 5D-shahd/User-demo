@@ -16,9 +16,18 @@ public class User {
     @Column(nullable = false)
     private Long id;
 
-    @Column(name = "name", nullable = false)
-    private String username;
-
     @Column(name = "email", nullable = false)
     private String email;
+
+    @Column(name = "password", nullable = false)
+    private String password;
+
+    public static User create(String email, String password) {
+        User user = new User();
+
+        user.email = email;
+        user.password = password;
+
+        return user;
+    }
 }

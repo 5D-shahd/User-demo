@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/users")
@@ -28,18 +29,14 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public User getById(@PathVariable Long id) {
+    public User getById(@PathVariable UUID id) {
         return userService.getById(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> delete(@PathVariable Long id) {
+    public ResponseEntity<String> delete(@PathVariable UUID id) {
         userService.delete(id);
         return ResponseEntity.ok("User Deleted");
     }
 
-    @PatchMapping("/{id}")
-    public User update(@PathVariable Long id, @RequestBody UserDto dto) {
-        return userService.update(id, dto);
-    }
 }

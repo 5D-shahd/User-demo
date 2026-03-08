@@ -1,57 +1,59 @@
 package com.sheen.userdemo.service;
 
-import com.sheen.userdemo.dto.UserDto;
+import com.sheen.userdemo.exception.UserAlreadyExistException;
+import com.sheen.userdemo.exception.UserNotFoundException;
 import com.sheen.userdemo.model.User;
 import com.sheen.userdemo.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
     private final UserRepository userRepository;
 
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    public User create(String email, String password) {
+        // check if user exist
+        if (userRepository.existsByEmail(email)) {
+            throw new UserAlreadyExistException(email);
+        }
+        User user = User.create(email, password);
 
-    public User create(String username, String email) {
-        User user = new User();
-
-        user.setUsername(username);
+        user.setPassword(password);
         user.setEmail(email);
 
-        return userRepository.save(user);
+        userRepository.save(user);
+        return user;
     }
 
     public List<User> getAll() {
         return userRepository.findAll();
     }
 
-    public User getById(Long id) {
+    public User getById(UUID id) {
         return userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
     }
 
-    public void delete(Long id) {
+    public void delete(UUID id) {
         if (!userRepository.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found!");
         }
         userRepository.deleteById(id);
     }
 
-    public User update(Long id, UserDto dto) {
-        User user = userRepository.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found!"));
+    public User findByEmail(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UserNotFoundException());
 
-        if (dto.username() != null) {
-            user.setUsername(dto.username());
-        }
+        return user;
+    }
 
-        if (dto.email() != null) {
-            user.setEmail(dto.email());
-        }
-
-        return userRepository.save(user);
+    public boolean existByEmail(String email) {
+        return userRepository.existsByEmail(email);
     }
 }
